@@ -81,7 +81,7 @@ class FcmMessage implements Message
      */
     public function data(?array $data): self
     {
-        if (! empty(array_filter($data, fn ($value) => ! is_string($value)))) {
+        if (! empty(array_filter($data ?? [], fn ($value) => ! is_string($value)))) {
             throw new InvalidArgumentException('Data values must be strings.');
         }
 
@@ -105,7 +105,7 @@ class FcmMessage implements Message
      */
     public function android(?array $options = []): self
     {
-        $this->custom([...$this->custom, 'android' => $options]);
+        $this->custom([...$this->custom ?? [], 'android' => $options]);
 
         return $this;
     }
@@ -115,7 +115,7 @@ class FcmMessage implements Message
      */
     public function ios(?array $options = []): self
     {
-        $this->custom([...$this->custom, 'apns' => $options]);
+        $this->custom([...$this->custom ?? [], 'apns' => $options]);
 
         return $this;
     }
@@ -152,7 +152,7 @@ class FcmMessage implements Message
             'topic' => $this->topic,
             'condition' => $this->condition,
             'notification' => $this->notification?->toArray(),
-            ...$this->custom,
+            ...$this->custom ?? [],
         ]);
     }
 
