@@ -147,4 +147,31 @@ class FcmMessageTest extends TestCase
         $this->assertEquals(1, $payload['meta']['a']);
         $this->assertEquals('#000', $payload['android']['notification']['color']);
     }
+
+    public function test_data_can_be_null(): void
+    {
+        $message = FcmMessage::create()->name('name')->data(null);
+
+        $this->assertEquals(['name' => 'name'], $message->toArray());
+    }
+
+    public function test_custom_can_be_null(): void
+    {
+        $message = FcmMessage::create()->name('name')->custom(null);
+
+        $this->assertEquals(['name' => 'name'], $message->toArray());
+    }
+
+    public function test_platform_options_can_be_set_when_custom_is_null(): void
+    {
+        $message = FcmMessage::create()
+            ->custom(null)
+            ->android(['priority' => 'high'])
+            ->custom(null)
+            ->ios(['headers' => ['apns-priority' => '10']]);
+
+        $this->assertEquals([
+            'apns' => ['headers' => ['apns-priority' => '10']],
+        ], $message->toArray());
+    }
 }
